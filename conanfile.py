@@ -2,8 +2,8 @@ from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout, CMakeDeps
 
 
-class titleRecipe(ConanFile):  # TODO
-    name = "title"  # TODO
+class agxxRecipe(ConanFile):
+    name = "agxx"
     version = "0.1.0"
     settings = "os", "compiler", "build_type", "arch"
 
@@ -21,8 +21,19 @@ class titleRecipe(ConanFile):  # TODO
         cmake.configure()
         cmake.build()
 
-    # This recipe is aimed at a consumer scenario. If you want to create
-    # a package, then you should add the following attributes/methods:
-    #   * exports_sources attribute (https://docs.conan.io/2/reference/conanfile/attributes.html#exports-sources)
-    #   * package method (https://docs.conan.io/2/reference/conanfile/methods/package.html)
-    #   * package_info method (https://docs.conan.io/2/reference/conanfile/methods/package_info.html)
+    def exports_sources(self):
+        return (
+            "CMakeLists.txt",
+            "cmake/**",
+            "include/**",
+            "src/**",
+            "apps/**",
+            "tests/**",
+        )
+
+    def package(self):
+        CMake(self).install()
+
+    def package_info(self):
+        self.cpp_info.set_property("cmake_file_name", "agxx")
+        self.cpp_info.set_property("cmake_target_name", "agxx::agxx")
