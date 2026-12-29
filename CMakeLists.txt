@@ -1,28 +1,42 @@
 cmake_minimum_required(VERSION 3.28)
 
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
-
 project(
     agxx
-    DESCRIPTION
-        "A C++23 quantitative finance library."
+    DESCRIPTION "A C++23 quantitative finance library."
     LANGUAGES CXX
     VERSION 0.1.0
 )
 
-# Tests
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 option(
     agxx_BUILD_TESTS
-    "
-    Enable building tests and test infrastructure.
-    Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }.
-    "
+    "Enable building tests and test infrastructure."
     ${PROJECT_IS_TOP_LEVEL}
 )
 
-add_library(agxx INTERFACE)
+option(
+    agxx_BUILD_EXAMPLES
+    "Enable building example executables."
+    ${PROJECT_IS_TOP_LEVEL}
+)
+
+if(MSVC)
+    set(AGXX_WARN_FLAGS /W4)
+else()
+    set(AGXX_WARN_FLAGS -Wall -Wextra -Wpedantic)
+endif()
+
+add_library(agxx STATIC)
 add_library(agxx::agxx ALIAS agxx)
+
+target_compile_features(agxx PUBLIC cxx_std_23)
+target_compile_options(agxx PRIVATE ${AGXX_WARN_FLAGS})
 
 target_sources(
     agxx
@@ -40,14 +54,15 @@ set_target_properties(
 
 add_subdirectory(include/agxx)
 
-# Install the library
 install(
     TARGETS agxx
     EXPORT agxxTargets
-    FILE_SET HEADERS
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    FILE_SET HEADERS DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
-# Generate import target
 install(
     EXPORT agxxTargets
     FILE agxxTargets.cmake
@@ -55,25 +70,26 @@ install(
     NAMESPACE agxx::
 )
 
-# Generate config files
 configure_package_config_file(
     "cmake/agxxConfig.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/agxxConfig.cmake"
-    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/agxx #
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/agxx
 )
+
 write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/agxxConfigVersion.cmake"
     VERSION ${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
 )
+
 install(
     FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/agxxConfig.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/agxxConfigVersion.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/agxxConfig.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/agxxConfigVersion.cmake"
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/agxx
 )
 
 if(agxx_BUILD_TESTS)
     enable_testing()
-    add_subdirectory(tests)
+    add_subdirectory(tests/agxx)
 endif()
