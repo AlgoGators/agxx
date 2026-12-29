@@ -1,0 +1,22 @@
+find_package(GTest REQUIRED)
+include(GoogleTest)
+
+function(agxx_add_test target_name source_file)
+    set(full_path "${CMAKE_CURRENT_SOURCE_DIR}/${source_file}")
+    if(NOT EXISTS "${full_path}")
+        return()
+    endif()
+
+    add_executable(${target_name} "${full_path}")
+    target_link_libraries(${target_name} PRIVATE agxx::agxx GTest::gtest_main)
+    target_compile_options(${target_name} PRIVATE ${AGXX_WARN_FLAGS})
+    gtest_discover_tests(${target_name})
+endfunction()
+
+agxx_add_test(common_test common.test.cpp)
+agxx_add_test(math_test math.test.cpp)
+agxx_add_test(data_test data.test.cpp)
+agxx_add_test(indicators_test indicators.test.cpp)
+agxx_add_test(signals_test signals.test.cpp)
+agxx_add_test(finance_test finance.test.cpp)
+agxx_add_test(strategies_test strategies.test.cpp)
