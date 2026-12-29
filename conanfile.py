@@ -30,8 +30,6 @@ class agxxRecipe(ConanFile):
             "cmake/**",
             "include/**",
             "src/**",
-            "apps/**",
-            "tests/**",
         )
 
     def package(self):

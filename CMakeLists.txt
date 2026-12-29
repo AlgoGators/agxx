@@ -15,14 +15,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(
-    agxx_BUILD_TESTS
+    AGXX_BUILD_TESTS
     "Enable building tests and test infrastructure."
-    ${PROJECT_IS_TOP_LEVEL}
-)
-
-option(
-    agxx_BUILD_EXAMPLES
-    "Enable building example executables."
     ${PROJECT_IS_TOP_LEVEL}
 )
 
@@ -89,7 +83,7 @@ install(
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/agxx
 )
 
-if(agxx_BUILD_TESTS)
+if(AGXX_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests/agxx)
 endif()
