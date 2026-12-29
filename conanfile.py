@@ -7,6 +7,9 @@ class agxxRecipe(ConanFile):
     version = "0.1.0"
     settings = "os", "compiler", "build_type", "arch"
 
+    requires = "eigen/5.0.0"
+    test_requires = "gtest/1.18.0"
+
     def layout(self):
         cmake_layout(self)
 
