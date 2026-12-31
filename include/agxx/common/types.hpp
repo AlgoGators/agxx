@@ -79,4 +79,4 @@ class Symbol {
     std::string value_;
 };
 
-}
+} // namespace agxx::common

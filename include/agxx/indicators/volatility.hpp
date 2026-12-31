@@ -34,4 +34,4 @@ class RollingVolatility {
     std::optional<double> current_;
 };
 
-}
+} // namespace agxx::indicators

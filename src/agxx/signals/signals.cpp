@@ -69,4 +69,4 @@ common::Expected<std::vector<Signal>> sign_signal(std::span<const double> series
     return out;
 }
 
-}
+} // namespace agxx::signals

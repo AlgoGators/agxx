@@ -45,4 +45,4 @@ struct Error {
 
 template <typename T> using Expected = std::expected<T, Error>;
 
-}
+} // namespace agxx::common

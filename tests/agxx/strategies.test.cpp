@@ -184,4 +184,4 @@ TEST(MeanReversionSignalsTest, MildMoveWithinEntryZEmitsNone) {
     }
 }
 
-}
+} // namespace

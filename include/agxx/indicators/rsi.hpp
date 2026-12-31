@@ -33,4 +33,4 @@ class Rsi {
     std::optional<double> current_;
 };
 
-}
+} // namespace agxx::indicators

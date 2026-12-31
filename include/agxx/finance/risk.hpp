@@ -15,4 +15,4 @@ namespace agxx::finance {
                                                     double periods_per_year = 252.0,
                                                     std::size_t ddof = 1);
 
-}
+} // namespace agxx::finance

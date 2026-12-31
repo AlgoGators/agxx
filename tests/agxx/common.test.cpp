@@ -189,4 +189,4 @@ TEST(CommonConstantsTest, ApproxEqual) {
     EXPECT_FALSE(approx_equal(1.0, 1.0, 1e-9, nan));
 }
 
-}
+} // namespace

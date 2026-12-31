@@ -32,7 +32,7 @@ std::pair<double, double> split_delta(double delta) noexcept {
     return delta > 0.0 ? std::pair{delta, 0.0} : std::pair{0.0, -delta};
 }
 
-}
+} // namespace
 
 common::Expected<std::vector<double>> rsi(std::span<const double> prices, std::size_t period) {
     if (period == 0) {
@@ -123,4 +123,4 @@ void Rsi::reset() noexcept {
     current_.reset();
 }
 
-}
+} // namespace agxx::indicators

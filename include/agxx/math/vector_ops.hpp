@@ -17,4 +17,4 @@ namespace agxx::math {
 [[nodiscard]] common::Expected<std::vector<double>> multiply(std::span<const double> x,
                                                              std::span<const double> y);
 
-}
+} // namespace agxx::math

@@ -46,8 +46,7 @@ TEST(ThresholdCrossingTest, TouchAndBounceUsesInclusiveBoundary) {
     const std::array<double, 6> series{0.0, 1.0, 0.0, 2.0, 1.0, 2.0};
     const auto out = threshold_crossing(series, 1.0);
     const std::vector<Signal> expected{
-        Signal::none, Signal::none, Signal::sell, Signal::buy,
-        Signal::none,  Signal::buy,
+        Signal::none, Signal::none, Signal::sell, Signal::buy, Signal::none, Signal::buy,
     };
     EXPECT_EQ(out, expected);
 }
@@ -163,4 +162,4 @@ TEST(SignSignalTest, DeadzoneBoundariesAreStrict) {
     EXPECT_EQ(*res, expected);
 }
 
-}
+} // namespace

@@ -321,4 +321,4 @@ TEST(MathVectorOpsTest, AddSubtractScaleMultiply) {
     EXPECT_EQ(mul_err.error().code, ErrorCode::size_mismatch);
 }
 
-}
+} // namespace

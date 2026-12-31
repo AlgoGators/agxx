@@ -19,4 +19,4 @@ namespace agxx::math {
 [[nodiscard]] common::Expected<double> max(std::span<const double> x);
 [[nodiscard]] common::Expected<std::pair<double, double>> minmax(std::span<const double> x);
 
-}
+} // namespace agxx::math

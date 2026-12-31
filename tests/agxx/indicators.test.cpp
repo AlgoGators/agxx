@@ -363,4 +363,4 @@ TEST(RsiTest, WilderSmoothingMatchesIncrementalAndReset) {
     EXPECT_NEAR(*inc.update(14.0), expected_3, kTol);
 }
 
-}
+} // namespace

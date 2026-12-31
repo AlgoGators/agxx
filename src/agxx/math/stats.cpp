@@ -37,7 +37,7 @@ double unchecked_mean(std::span<const double> x) noexcept {
     return sum / static_cast<double>(x.size());
 }
 
-}
+} // namespace
 
 common::Expected<double> mean(std::span<const double> x) {
     if (x.empty()) {
@@ -165,4 +165,4 @@ common::Expected<std::pair<double, double>> minmax(std::span<const double> x) {
     return std::pair<double, double>{lo, hi};
 }
 
-}
+} // namespace agxx::math

@@ -77,4 +77,4 @@ common::Expected<std::vector<double>> z_score(std::span<const double> x, std::si
     return out;
 }
 
-}
+} // namespace agxx::data

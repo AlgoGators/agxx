@@ -73,4 +73,4 @@ common::Expected<std::vector<double>> rolling_z_score(std::span<const double> x,
     return out;
 }
 
-}
+} // namespace agxx::data

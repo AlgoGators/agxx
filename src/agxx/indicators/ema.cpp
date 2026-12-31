@@ -79,4 +79,4 @@ void Ema::reset() noexcept {
     current_.reset();
 }
 
-}
+} // namespace agxx::indicators

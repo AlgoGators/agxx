@@ -310,4 +310,4 @@ TEST(SharpeRatioTest, ComputesAnnualizedSharpeWithRiskFreeAndDdof) {
     EXPECT_NEAR(*sample, expected_sample, kTol);
 }
 
-}
+} // namespace

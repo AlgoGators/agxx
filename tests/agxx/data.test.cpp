@@ -281,4 +281,4 @@ TEST(RollingTest, RollingZScoreNumericalStability) {
     EXPECT_NEAR((*z_shifted)[3], (*z_unshifted)[3], 1e-6);
 }
 
-}
+} // namespace

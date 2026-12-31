@@ -14,4 +14,4 @@ common::Expected<std::vector<double>> rolling_mean(std::span<const double> x, st
 common::Expected<std::vector<double>> rolling_z_score(std::span<const double> x, std::size_t window,
                                                       std::size_t ddof = 1);
 
-}
+} // namespace agxx::data

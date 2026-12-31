@@ -62,4 +62,4 @@ std::vector<double> cumulative_returns(std::span<const double> returns) {
     return out;
 }
 
-}
+} // namespace agxx::finance

@@ -38,4 +38,4 @@ inline constexpr Real nan = std::numeric_limits<Real>::quiet_NaN();
     return diff <= std::max(abs_tol, rel_tol * scale);
 }
 
-}
+} // namespace agxx::common

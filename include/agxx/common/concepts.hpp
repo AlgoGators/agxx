@@ -24,4 +24,4 @@ template <typename T>
 concept RealSpanConvertible =
     std::convertible_to<const std::remove_cvref_t<T>&, std::span<const Real>>;
 
-}
+} // namespace agxx::common

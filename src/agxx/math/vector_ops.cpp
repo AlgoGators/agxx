@@ -99,4 +99,4 @@ common::Expected<std::vector<double>> multiply(std::span<const double> x,
     return result;
 }
 
-}
+} // namespace agxx::math

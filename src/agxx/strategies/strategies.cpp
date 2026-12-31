@@ -84,4 +84,4 @@ mean_reversion_signals(std::span<const double> prices, std::size_t window, doubl
     return out;
 }
 
-}
+} // namespace agxx::strategies

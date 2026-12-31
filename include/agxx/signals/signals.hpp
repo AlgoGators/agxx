@@ -21,4 +21,4 @@ enum class Signal : std::int8_t {
 [[nodiscard]] common::Expected<std::vector<Signal>> sign_signal(std::span<const double> series,
                                                                 double deadzone = 0.0);
 
-}
+} // namespace agxx::signals

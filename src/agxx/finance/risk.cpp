@@ -78,4 +78,4 @@ common::Expected<double> sharpe_ratio(std::span<const double> returns,
     return ((*avg - risk_free_rate_per_period) / *sd) * std::sqrt(periods_per_year);
 }
 
-}
+} // namespace agxx::finance
